@@ -1,5 +1,5 @@
 import { Message } from "discord.js";
-import { getData } from "../utils/utils.js";
+import { getData, sendToChannel } from "../utils/utils.ts";
 
 export const listCommand = async (receivedMessage: Message) => {
   const events = await getData(process.env.EVENT_API ?? "");
@@ -12,5 +12,5 @@ export const listCommand = async (receivedMessage: Message) => {
 
 `;
   });
-  receivedMessage.channel.send(msg);
+  sendToChannel(receivedMessage.channel, msg);
 };

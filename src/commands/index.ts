@@ -1,5 +1,6 @@
-export { regCommand } from "./reg.js";
-export { regUserCommand } from "./regUser.js";
-export { listCommand } from "./list.js";
-export { participantsCommand } from "./participants.js";
-export { cancelCommand } from "./cancel.js";
+export { regCommand } from "./reg.ts";
+export { regUserCommand } from "./regUser.ts";
+export { listCommand } from "./list.ts";
+export { participantsCommand } from "./participants.ts";
+export { cancelCommand } from "./cancel.ts";
+export { statsCommand } from "./stats.ts";

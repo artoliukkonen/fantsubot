@@ -1,5 +1,5 @@
 import { Message } from "discord.js";
-import { pushOrReplaceUser } from "../utils/db.js";
+import { pushOrReplaceUser } from "../utils/db.ts";
 
 export const regUserCommand = (args: string[], receivedMessage: Message) => {
   const name = args.join(" ");

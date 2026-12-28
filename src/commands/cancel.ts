@@ -1,10 +1,18 @@
 import { Message } from "discord.js";
-import { abbreviationToDay } from "../utils/utils.js";
-import sgMail from "@sendgrid/mail";
-import { deleteReg, getUser } from "../utils/db.js";
+import { abbreviationToDay, sendToChannel } from "../utils/utils.ts";
+import { deleteReg, getUser } from "../utils/db.ts";
 import dotenv from "dotenv";
+import formData from "form-data";
+import Mailgun from "mailgun.js";
 
 dotenv.config();
+
+const mailgun = new Mailgun(formData);
+const mg = mailgun.client({
+  username: "api",
+  key: process.env.MAILGUN_API_KEY ?? "",
+  url: "https://api.eu.mailgun.net",
+});
 
 const peruMsg = {
   to: process.env.EMAIL_RECEIVER,
@@ -18,7 +26,7 @@ export const cancelCommand = async (
   receivedMessage: Message
 ) => {
   if (args.length < 1) {
-    receivedMessage.channel.send("Anna päivämäärä. Esim. `!peru ma`");
+    sendToChannel(receivedMessage.channel, "Anna päivämäärä. Esim. `!peru ma`");
     receivedMessage.react("👎");
 
     return;
@@ -35,7 +43,8 @@ export const cancelCommand = async (
   const user = getUser(receivedMessage.author.username);
 
   if (!user) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       "Käyttäjää ei löytynyt. Ilmoittaudu ensin `!reg nimi`"
     );
     receivedMessage.react("👎");
@@ -48,14 +57,15 @@ export const cancelCommand = async (
   (async () => {
     try {
       if (!process.env.DEV) {
-        await sgMail.send(peruMsg);
+        await mg.messages.create(process.env.MAILGUN_DOMAIN ?? "", peruMsg);
       }
       deleteReg(receivedMessage.author.username, ddate);
       receivedMessage.react("👍");
     } catch (error) {
       console.error(error);
       receivedMessage.react("👎");
-      receivedMessage.channel.send(
+      sendToChannel(
+        receivedMessage.channel,
         "Virhe ilmoittautumisen perumisessa. Raportoi @artoliukkonen ."
       );
     }

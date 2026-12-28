@@ -1,7 +1,7 @@
-import { JSONPreset } from "lowdb/node";
-import { Data } from "../types.js";
+import { JSONFilePreset } from "lowdb/node";
+import { Data } from "../types.ts";
 const defaultData: Data = { ilmot: [], users: [] };
-const db = await JSONPreset<Data>("db.json", defaultData);
+const db = await JSONFilePreset<Data>("db.json", defaultData);
 
 export const getUser = (id: string) => {
   return db.data.users?.find((user) => user.id === id);

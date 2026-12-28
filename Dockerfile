@@ -1,0 +1,17 @@
+FROM node:26-alpine
+WORKDIR /app
+
+RUN apk add --no-cache python3 make g++ py3-pip
+
+COPY package*.json yarn.lock* ./
+
+RUN yarn install --frozen-lockfile
+
+COPY . .
+
+RUN yarn build
+
+EXPOSE 3000
+CMD ["yarn", "start:prod"]
+
+VOLUME ["/app/db.json"]
