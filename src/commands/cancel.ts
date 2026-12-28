@@ -32,7 +32,7 @@ export const cancelCommand = async (
     return;
   }
   if (args.length > 1) {
-    receivedMessage.channel.send("Voit perua vain yhden päivämäärän kerrallaan");
+    sendToChannel(receivedMessage.channel, "Voit perua vain yhden päivämäärän kerrallaan");
     receivedMessage.react("👎");
 
     return;

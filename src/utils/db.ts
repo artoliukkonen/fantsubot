@@ -4,7 +4,7 @@ const defaultData: Data = { ilmot: [], users: [] };
 const db = await JSONFilePreset<Data>("db.json", defaultData);
 
 export const getUser = (id: string) => {
-  return db.data.users?.find((user) => user.id === id);
+  return db.data.users?.find((user: { id: string; name: string }) => user.id === id);
 };
 
 export const pushOrReplaceUser = (id: string, name: string) => {
@@ -24,17 +24,17 @@ export const pushOrReplaceUser = (id: string, name: string) => {
 
 export const getReg = (id: string, date: string) => {
   return db.data.ilmot?.find(
-    (ilmo) => ilmo.userId === id && ilmo.date === date
+    (ilmo: { userId: string; date: string }) => ilmo.userId === id && ilmo.date === date
   );
 };
 
 export const getRegByDate = (date: string) => {
-  return db.data.ilmot?.filter((ilmo) => ilmo.date === date);
+  return db.data.ilmot?.filter((ilmo: { userId: string; date: string }) => ilmo.date === date);
 };
 
 export const deleteReg = (id: string, date: string) => {
   db.data.ilmot = db.data.ilmot?.filter(
-    (ilmo) => ilmo.userId !== id || ilmo.date !== date
+    (ilmo: { userId: string; date: string }) => ilmo.userId !== id || ilmo.date !== date
   );
   db.write();
 };
