@@ -1,10 +1,11 @@
 import {
   abbreviationToDay,
   getData,
-  getWeek,
+  isSameWeek,
   parseDate,
-} from "../utils/utils.js";
-import { addReg, getReg, getUser } from "../utils/db.js";
+  sendToChannel,
+} from "../utils/utils.ts";
+import { addReg, getReg, getUser } from "../utils/db.ts";
 import { Message } from "discord.js";
 import dotenv from "dotenv";
 import formData from "form-data";
@@ -28,7 +29,8 @@ const ilmoMsg = {
 
 export const regCommand = async (args: string[], receivedMessage: Message) => {
   if (args.length < 1) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       "Anna viikonpäivä. Esim. `!ilmo ma` tai `!ilmo ke pe la`"
     );
     receivedMessage.react("👎");
@@ -40,7 +42,8 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
   if (
     dates.some((v) => !["ma", "ti", "ke", "to", "pe", "la", "su"].includes(v))
   ) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       "Joku viikonpäivistä oli virheelinen. Yritä uudelleen ilman ylimääräisiä merkkejä. Esim. `!ilmo ma` tai `!ilmo ke pe la`"
     );
     receivedMessage.react("👎");
@@ -51,7 +54,8 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
   const user = getUser(receivedMessage.author.username);
 
   if (!user) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       `Käyttäjää ${receivedMessage.author.username} ei löytynyt tietokannasta. Rekisteröi ensin *oikea* nimesi järjestelmään. Esim. \`!reg Matti Meikäläinen\`"`
     );
     receivedMessage.react("👎");
@@ -78,7 +82,8 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
         return eventDate === regDate;
       }).length
     ) {
-      receivedMessage.channel.send(
+      sendToChannel(
+        receivedMessage.channel,
         `Päivälle \`${date}\` ei löytynyt pelejä. Tarkista päivämäärä kalenterista (\`!pelit\`)`
       );
       receivedMessage.react("👎");
@@ -86,8 +91,9 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
       return true;
     }
 
-    if (getWeek(new Date(), 1) !== getWeek(new Date(regDate), 1)) {
-      receivedMessage.channel.send(
+    if (!isSameWeek(new Date(), new Date(regDate))) {
+      sendToChannel(
+        receivedMessage.channel,
         "Et voi ilmoittautua tulevien viikkojen turnauksiin."
       );
       receivedMessage.react("👎");
@@ -98,7 +104,10 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
     const ilmo = getReg(receivedMessage.author.username, regDate);
 
     if (ilmo) {
-      receivedMessage.channel.send(`Olet jo ilmoittautunut tähän turnaukseen.`);
+      sendToChannel(
+        receivedMessage.channel,
+        `Olet jo ilmoittautunut tähän turnaukseen.`
+      );
       receivedMessage.react("👎");
 
       return true;
@@ -130,7 +139,8 @@ export const regCommand = async (args: string[], receivedMessage: Message) => {
       console.error(error);
       console.log((error as any).response.body);
       receivedMessage.react("👎");
-      receivedMessage.channel.send(
+      sendToChannel(
+        receivedMessage.channel,
         "Virhe ilmoittautumisessa. Raportoi @artoliukkonen ."
       );
     }

@@ -5,14 +5,18 @@ import {
   regCommand,
   regUserCommand,
   statsCommand,
-} from "../commands/index.js";
+} from "../commands/index.ts";
 import axios from "axios";
 import dotenv from "dotenv";
 
-import { DayEnum, DiscordMessage, EventApiResponse } from "../types.js";
+import { DayEnum, EventApiResponse } from "../types.ts";
 import { Message } from "discord.js";
 
 dotenv.config();
+
+export const sendToChannel = (channel: any, text: string) => {
+  (channel as { send: (m: string) => unknown }).send(text);
+};
 
 const regCommands = ["ilmo", "ilmoittaudu", "pelaamaan"];
 const listCommands = ["pelit", "kalenteri", "tapahtumat"];
@@ -49,6 +53,21 @@ export const getWeek = (date: Date, dowOffset = 0) => {
   } else {
     return Math.floor((daynum + day - 1) / 7);
   }
+};
+
+// Returns true when both dates fall within the same calendar week.
+// Weeks are anchored on Monday (Finnish calendar) and compared by timestamp,
+// so year rollover (e.g. Dec 28 and Jan 1) is handled correctly.
+export const isSameWeek = (dateA: Date, dateB: Date) => {
+  const startOfWeek = (d: Date) => {
+    const x = new Date(d);
+    const day = x.getDay(); // 0 = Sunday ... 6 = Saturday
+    x.setDate(x.getDate() + (day === 0 ? -6 : 1 - day)); // move to Monday
+    x.setHours(0, 0, 0, 0);
+    return x.getTime();
+  };
+
+  return startOfWeek(dateA) === startOfWeek(dateB);
 };
 
 export const parseDate = (date: string) => {
@@ -172,7 +191,8 @@ export function processCommand(receivedMessage: Message) {
   }
 
   if (process.env.DEV) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       "Kehitystila päällä. Ilmoittautumista/perumista ei kirjattu."
     );
   }

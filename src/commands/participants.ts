@@ -1,8 +1,13 @@
-import { dateToApiDate, getData, getWeek, parseDate } from "../utils/utils.js";
-import { DiscordMessage } from "../types.js";
-import { getRegByDate } from "../utils/db.js";
+import { Message } from "discord.js";
+import {
+  getData,
+  getWeek,
+  parseDate,
+  sendToChannel,
+} from "../utils/utils.ts";
+import { getRegByDate } from "../utils/db.ts";
 
-export const participantsCommand = async (receivedMessage: DiscordMessage) => {
+export const participantsCommand = async (receivedMessage: Message) => {
   const events = await getData(process.env.EVENT_API ?? "");
 
   if (!events) {
@@ -30,5 +35,5 @@ export const participantsCommand = async (receivedMessage: DiscordMessage) => {
     }
     msg += "\n";
   });
-  receivedMessage.channel.send(msg);
+  sendToChannel(receivedMessage.channel, msg);
 };

@@ -1,0 +1,12 @@
+version: "3.8"
+
+services:
+  fantsubot:
+    build: .
+    container_name: fantsubot
+    env_file: .env
+    volumes:
+      - ./db.json:/app/db.json
+    ports:
+      - "3000:3000"
+    restart: unless-stopped

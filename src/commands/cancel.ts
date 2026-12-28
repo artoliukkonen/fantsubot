@@ -1,6 +1,6 @@
 import { Message } from "discord.js";
-import { abbreviationToDay } from "../utils/utils.js";
-import { deleteReg, getUser } from "../utils/db.js";
+import { abbreviationToDay, sendToChannel } from "../utils/utils.ts";
+import { deleteReg, getUser } from "../utils/db.ts";
 import dotenv from "dotenv";
 import formData from "form-data";
 import Mailgun from "mailgun.js";
@@ -26,7 +26,7 @@ export const cancelCommand = async (
   receivedMessage: Message
 ) => {
   if (args.length < 1) {
-    receivedMessage.channel.send("Anna päivämäärä. Esim. `!peru ma`");
+    sendToChannel(receivedMessage.channel, "Anna päivämäärä. Esim. `!peru ma`");
     receivedMessage.react("👎");
 
     return;
@@ -36,7 +36,8 @@ export const cancelCommand = async (
   const user = getUser(receivedMessage.author.username);
 
   if (!user) {
-    receivedMessage.channel.send(
+    sendToChannel(
+      receivedMessage.channel,
       "Käyttäjää ei löytynyt. Ilmoittaudu ensin `!reg nimi`"
     );
     receivedMessage.react("👎");
@@ -56,7 +57,8 @@ export const cancelCommand = async (
     } catch (error) {
       console.error(error);
       receivedMessage.react("👎");
-      receivedMessage.channel.send(
+      sendToChannel(
+        receivedMessage.channel,
         "Virhe ilmoittautumisen perumisessa. Raportoi @artoliukkonen ."
       );
     }

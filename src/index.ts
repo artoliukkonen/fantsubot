@@ -1,5 +1,5 @@
 import { Client, GatewayIntentBits, Partials } from "discord.js";
-import { processCommand } from "./utils/utils.js";
+import { processCommand } from "./utils/utils.ts";
 
 const client = new Client({
   intents: [
