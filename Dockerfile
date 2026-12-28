@@ -1,7 +1,7 @@
 FROM node:26-alpine
 WORKDIR /app
 
-RUN apk add --no-cache python3 make g++ py3-pip
+RUN apk add --no-cache python3 make g++ py3-pip yarn
 
 COPY package*.json yarn.lock* ./
 
