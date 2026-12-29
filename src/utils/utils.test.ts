@@ -1,4 +1,4 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   getWeek,
   isSameWeek,
@@ -84,6 +84,14 @@ describe("dateToShort", () => {
 });
 
 describe("abbreviationToDay", () => {
+  beforeEach(() => {
+    vi.setSystemTime(new Date(2026, 11, 28)); // Mon Dec 28 2026
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it("converts a Finnish abbreviation to an ISO date string for the next occurrence", () => {
     // Monday Dec 28 2026; next Monday is Jan 4 2027
     const result = abbreviationToDay("ma");
