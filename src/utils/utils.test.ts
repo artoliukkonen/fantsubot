@@ -89,4 +89,9 @@ describe("abbreviationToDay", () => {
     const result = abbreviationToDay("ma");
     expect(result).toMatch(/^\d{4}-\d{2}-\d{2}$/);
   });
+
+  it("returns correct year when crossing year boundary (Dec 28 -> Jan 3)", () => {
+    // Dec 28 2026 is Monday; next Sunday is Jan 3 2027 (not 2026)
+    expect(abbreviationToDay("su")).toBe("2027-1-3");
+  });
 });
