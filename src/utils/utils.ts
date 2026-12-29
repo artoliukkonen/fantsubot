@@ -152,7 +152,8 @@ export const dateToShort = (date: Date) => {
 };
 
 export const abbreviationToDay = (abbreviation: string) => {
-  return parseDate(dateToShort(getNextDay(finnishToEnglish(abbreviation))));
+  const date = getNextDay(finnishToEnglish(abbreviation));
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 };
 
 export const getData = async (
