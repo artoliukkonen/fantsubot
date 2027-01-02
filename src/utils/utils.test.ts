@@ -1,5 +1,6 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
+  escapeName,
   getWeek,
   isSameWeek,
   parseDate,
@@ -8,6 +9,18 @@ import {
   abbreviationToDay,
   dateToShort,
 } from "./utils.ts";
+
+describe("escapeName", () => {
+  it("escapes markdown characters in nicknames", () => {
+    expect(escapeName("*bold*")).toBe("\\*bold\\*");
+    expect(escapeName("__under__")).toBe("\\_\\_under\\_\\_");
+    expect(escapeName("~~strike~~")).toBe("\\~\\~strike\\~\\~");
+  });
+
+  it("leaves plain nicknames untouched", () => {
+    expect(escapeName("artoliukkonen")).toBe("artoliukkonen");
+  });
+});
 
 describe("isSameWeek", () => {
   it("considers dates in the same week across a year boundary as the same week", () => {

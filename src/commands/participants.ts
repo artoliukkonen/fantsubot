@@ -1,5 +1,6 @@
 import { Message } from "discord.js";
 import {
+  escapeName,
   getData,
   getWeek,
   parseDate,
@@ -27,7 +28,9 @@ export const participantsCommand = async (receivedMessage: Message) => {
     msg += `${event.weekday} ${event.date}: ${
       !users.length
         ? "Ei ilmoittautuneita"
-        : users.map((user: { userId: string }) => user.userId).join(", ")
+        : users
+            .map((user: { userId: string }) => escapeName(user.userId))
+            .join(", ")
     }`;
 
     if (event.players) {

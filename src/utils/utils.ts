@@ -10,13 +10,19 @@ import axios from "axios";
 import dotenv from "dotenv";
 
 import { DayEnum, EventApiResponse } from "../types.ts";
-import { Message } from "discord.js";
+import { escapeMarkdown, Message } from "discord.js";
 
 dotenv.config();
 
 export const sendToChannel = (channel: any, text: string) => {
   (channel as { send: (m: string) => unknown }).send(text);
 };
+
+/**
+ * Escapes Discord markdown in user-provided names so they render literally
+ * (a nickname like "*bold*" or "__under__" would otherwise be styled).
+ */
+export const escapeName = (name: string) => escapeMarkdown(name);
 
 const regCommands = ["ilmo", "ilmoittaudu", "pelaamaan"];
 const listCommands = ["pelit", "kalenteri", "tapahtumat"];

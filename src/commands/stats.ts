@@ -1,7 +1,7 @@
 import { Message } from "discord.js";
 import { Data } from "../types.ts";
 import { db } from "../utils/db.ts";
-import { sendToChannel } from "../utils/utils.ts";
+import { escapeName, sendToChannel } from "../utils/utils.ts";
 
 const getTopPlayers = (
   ilmot: Data["ilmot"],
@@ -35,17 +35,13 @@ const getTopPlayers = (
 
 const formatStatsMessage = (
   period: string,
-  players: { userId: string; count: number }[],
-  users: Data["users"]
+  players: { userId: string; count: number }[]
 ) => {
   const playerList = players
-    .map((player, index) => {
-      const user = users?.find(
-        (u: { id: string; name: string }) => u.id === player.userId
-      );
-      const name = user?.name || player.userId;
-      return `${index + 1}. **${name}** - ${player.count} ilmoittautumista`;
-    })
+    .map(
+      (player, index) =>
+        `${index + 1}. **${escapeName(player.userId)}** - ${player.count} ilmoittautumista`
+    )
     .join("\n");
 
   return `**${period}**:\n${playerList}`;
@@ -62,11 +58,11 @@ export const statsCommand = async (
   const message = [
     "🏆 **Aktiivisimmat pelaajat**",
     "",
-    formatStatsMessage("Viimeiset 30 päivää", top30Days, db.data.users),
+    formatStatsMessage("Viimeiset 30 päivää", top30Days),
     "",
-    formatStatsMessage("Viimeiset 365 päivää", top365Days, db.data.users),
+    formatStatsMessage("Viimeiset 365 päivää", top365Days),
     "",
-    formatStatsMessage("Aikojen alusta", topLifetime, db.data.users),
+    formatStatsMessage("Aikojen alusta", topLifetime),
   ].join("\n");
 
   sendToChannel(receivedMessage.channel, message);
