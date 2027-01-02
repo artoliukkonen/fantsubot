@@ -1,6 +1,6 @@
 import { Message } from "discord.js";
-import { JSONFilePreset } from "lowdb/node";
 import { Data } from "../types.ts";
+import { db } from "../utils/db.ts";
 import { sendToChannel } from "../utils/utils.ts";
 
 const getTopPlayers = (
@@ -55,9 +55,6 @@ export const statsCommand = async (
   args: string[],
   receivedMessage: Message
 ) => {
-  const defaultData: Data = { ilmot: [], users: [] };
-  const db = await JSONFilePreset<Data>("db.json", defaultData);
-
   const top30Days = getTopPlayers(db.data.ilmot, 30);
   const top365Days = getTopPlayers(db.data.ilmot, 365);
   const topLifetime = getTopPlayers(db.data.ilmot, null);

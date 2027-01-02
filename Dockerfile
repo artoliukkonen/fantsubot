@@ -14,4 +14,4 @@ RUN yarn build
 EXPOSE 3000
 CMD ["yarn", "start:prod"]
 
-VOLUME ["/app/db.json"]
+VOLUME ["/app/data"]

@@ -6,7 +6,9 @@ services:
     container_name: fantsubot
     env_file: .env
     volumes:
-      - ./db.json:/app/db.json
+      # Mount the directory, not the file: lowdb writes db.json via an atomic
+      # rename of .db.json.tmp, which fails with EBUSY on a file-level bind mount.
+      - ./data:/app/data
     ports:
       - "3000:3000"
     restart: unless-stopped
